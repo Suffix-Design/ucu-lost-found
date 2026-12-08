@@ -1,0 +1,32 @@
+.uc-search-wrap { flex: 1; display: flex; justify-content: center; padding: 24px 16px; }
+.uc-search-card { background: white; width: 100%; max-width: 700px; padding: 24px; border-radius: 14px; box-shadow: 0 2px 14px rgba(0,0,0,0.08); height: fit-content; }
+.uc-search-card h2 { margin: 8px 0 4px; color: #0a2a6b; }
+.uc-search-card p { color: #777; font-size: 14px; margin: 0 0 16px; }
+.uc-back { background: none; border: none; cursor: pointer; color: #0a2a6b; font-weight: 600; padding: 0; }
+.uc-search-input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; box-sizing: border-box; margin-bottom: 12px; }
+.uc-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.uc-filter { padding: 8px 16px; border: 1px solid #ddd; background: white; border-radius: 20px; cursor: pointer; font-weight: 600; }
+.uc-filter.active { background: #0a2a6b; color: white; border-color: #0a2a6b; }
+.uc-filter.active-lost { background: #e74c3c; color: white; border-color: #e74c3c; }
+.uc-filter.active-found { background: #27ae60; color: white; border-color: #27ae60; }
+.uc-filter-select { padding: 8px; border: 1px solid #ddd; border-radius: 20px; cursor: pointer; }
+.uc-result-count { font-weight: 600; color: #333 !important; }
+.uc-results { display: flex; flex-direction: column; gap: 12px; }
+.uc-item { border: 1px solid #eee; border-radius: 10px; padding: 14px; cursor: pointer; }
+.uc-item:hover { border-color: #0a2a6b; background: #f8f9ff; }
+.uc-item-top { display: flex; justify-content: space-between; align-items: center; }
+.uc-item h3 { margin: 8px 0 4px; color: #222; }
+.uc-item p { margin: 2px 0; }
+.uc-item-desc { color: #888 !important; font-size: 13px !important; }
+.uc-badge-lost { background: #fdecea; color: #e74c3c; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+.uc-badge-found { background: #eafaf1; color: #27ae60; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+.uc-item-date { font-size: 12px; color: #999; }
+.uc-view { color: #0a2a6b; font-weight: 700; font-size: 13px; }
+.uc-empty { text-align: center; padding: 20px; }
+.uc-detail h2 { margin: 12px 0 10px; }
+.uc-detail p { color: #444 !important; font-size: 15px !important; }
+.uc-contact-box { background: #f0f4ff; padding: 16px; border-radius: 10px; margin-top: 16px; text-align: center; }
+.uc-contact-box p { margin: 0 0 4px !important; }
+.uc-contact-box h3 { margin: 0 0 12px; }
+.uc-whatsapp-btn { display: inline-block; background: #25d366; color: white; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: 700; }
+@media (max-width: 600px) { .uc-filters { flex-direction: column; } .uc-filter-select { width: 100%; } }

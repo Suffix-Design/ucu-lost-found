@@ -1,0 +1,39 @@
+.uc-claims-wrap { flex: 1; display: flex; justify-content: center; padding: 24px 16px; }
+.uc-claims-card { background: white; width: 100%; max-width: 700px; padding: 24px; border-radius: 14px; box-shadow: 0 2px 14px rgba(0,0,0,0.08); height: fit-content; }
+.uc-claims-card h2 { margin: 8px 0 4px; color: #0a2a6b; }
+.uc-claims-card p { color: #777; font-size: 14px; margin: 0 0 16px; }
+.uc-back { background: none; border: none; cursor: pointer; color: #0a2a6b; font-weight: 600; padding: 0; }
+.uc-claims-stats { display: flex; gap: 10px; margin-bottom: 14px; }
+.uc-stat { flex: 1; background: #f8f9ff; border-radius: 10px; padding: 12px; text-align: center; }
+.uc-stat h3 { margin: 0; font-size: 22px; }
+.uc-stat span { font-size: 12px; color: #777; font-weight: 600; }
+.uc-stat.yellow { background: #fff8e1; }
+.uc-stat.green { background: #eafaf1; }
+.uc-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.uc-filter { padding: 8px 16px; border: 1px solid #ddd; background: white; border-radius: 20px; cursor: pointer; font-weight: 600; }
+.uc-filter.active { background: #0a2a6b; color: white; border-color: #0a2a6b; }
+.uc-filter-select { padding: 8px; border: 1px solid #ddd; border-radius: 20px; cursor: pointer; }
+.uc-btn-new-claim { width: 100%; background: #0a2a6b; color: white; border: none; padding: 11px; border-radius: 8px; font-weight: 700; cursor: pointer; margin-bottom: 14px; }
+.uc-claim-form { display: flex; flex-direction: column; gap: 8px; background: #f8f9ff; padding: 14px; border-radius: 10px; margin-bottom: 14px; }
+.uc-claim-form label { font-size: 13px; font-weight: 600; color: #333; }
+.uc-claim-form input, .uc-claim-form textarea { padding: 11px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; width: 100%; box-sizing: border-box; font-family: inherit; }
+.uc-btn-submit { background: #27ae60; color: white; border: none; padding: 11px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+.uc-claims-list { display: flex; flex-direction: column; gap: 12px; }
+.uc-claim-item { border: 1px solid #eee; border-radius: 10px; padding: 14px; }
+.uc-claim-top { display: flex; justify-content: space-between; align-items: center; }
+.uc-claim-item h3 { margin: 8px 0 4px; color: #222; }
+.uc-claim-item p { margin: 2px 0; }
+.uc-claim-proof { color: #555 !important; font-size: 13px !important; background: #f9f9f9; padding: 8px; border-radius: 6px; margin-top: 6px !important; }
+.uc-badge-mine { background: #eef4ff; color: #0a2a6b; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+.uc-badge-theirs { background: #fdf0e6; color: #e67e22; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+.uc-status-pending { background: #fff3cd; color: #856404; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+.uc-status-approved { background: #eafaf1; color: #27ae60; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+.uc-status-rejected { background: #fdecea; color: #e74c3c; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+.uc-claim-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.uc-btn-cancel { background: white; border: 1px solid #999; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+.uc-btn-approve { background: #27ae60; color: white; border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+.uc-btn-reject { background: white; color: #e74c3c; border: 1px solid #e74c3c; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+.uc-btn-whatsapp { background: #25d366; color: white; padding: 8px 14px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 13px; }
+.uc-empty { text-align: center; padding: 20px; }
+.uc-btn-search { background: #0a2a6b; color: white; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 700; cursor: pointer; margin-top: 8px; }
+@media (max-width: 600px) { .uc-claims-stats { flex-wrap: wrap; } .uc-stat { min-width: 40%; } }

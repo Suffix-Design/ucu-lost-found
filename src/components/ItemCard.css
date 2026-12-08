@@ -1,0 +1,36 @@
+.uc-item-card {
+  background: white;
+  padding: 14px;
+  border-radius: 14px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  line-height: 1.5;
+}
+.uc-item-img {
+  height: 110px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44px;
+  margin-bottom: 10px;
+}
+.uc-item-badge {
+  background: #ffe0ec;
+  color: #d63384;
+  padding: 3px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 800;
+}
+.uc-item-card b { display: block; margin: 8px 0 4px; }
+.uc-item-card p { font-size: 13px; color: #555; margin-bottom: 6px; }
+.uc-item-card button {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  background: #0a2a6b;
+  color: white;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}

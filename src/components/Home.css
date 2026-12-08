@@ -1,0 +1,89 @@
+.uc-home-page {
+  flex: 1;
+  padding: 20px;
+}
+
+.uc-home-hero {
+  background: linear-gradient(135deg, #0a2a6b, #1e4db7);
+  color: white;
+  padding: 35px 25px;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.uc-home-hero h1 {
+  font-size: 14px;
+  letter-spacing: 1px;
+  color: #ffcc00;
+  margin-bottom: 8px;
+}
+
+.uc-home-hero h2 {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.uc-home-hero p {
+  color: #d6e0ff;
+  margin-bottom: 18px;
+}
+
+.uc-home-btns {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.uc-home-btns button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.uc-home-btns button:first-child {
+  background: #ffcc00;
+  color: #0a2a6b;
+}
+
+.uc-home-btns button:last-child {
+  background: white;
+  color: #0a2a6b;
+}
+
+.uc-home-stats {
+  display: flex;
+  gap: 14px;
+  margin: 20px 0;
+}
+
+.uc-home-stat {
+  flex: 1;
+  background: white;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.uc-home-stat b { font-size: 24px; color: #0a2a6b; }
+.uc-home-stat span { font-size: 13px; color: #777; }
+
+.uc-home-title {
+  margin: 10px 0 14px;
+  font-size: 18px;
+}
+
+.uc-home-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+@media (max-width: 700px) {
+  .uc-home-grid { grid-template-columns: 1fr; }
+  .uc-home-stats { flex-direction: column; }
+}

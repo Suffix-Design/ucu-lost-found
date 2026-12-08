@@ -1,0 +1,99 @@
+.uc-reg-page {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 30px 20px;
+}
+
+.uc-reg-card {
+  background: white;
+  width: 100%;
+  max-width: 420px;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  text-align: center;
+}
+
+.uc-reg-logo { font-size: 40px; margin-bottom: 8px; }
+.uc-reg-card h1 { font-size: 22px; color: #0a2a6b; }
+.uc-reg-card > p { color: #777; font-size: 14px; margin-bottom: 18px; }
+
+.uc-reg-form {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.uc-reg-form label {
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.uc-reg-form input {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.uc-reg-form input:focus { border-color: #1e4db7; }
+
+.uc-reg-btn {
+  background: #0a2a6b;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+.uc-reg-error {
+  background: #ffe0e0;
+  color: #c00;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.uc-reg-switch {
+  text-align: center;
+  font-size: 13px;
+  color: #777;
+  margin-top: 12px;
+}
+
+.uc-reg-switch span {
+  color: #1e4db7;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.uc-reg-back {
+  background: none;
+  border: none;
+  color: #777;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.uc-reg-success { text-align: center; }
+.uc-reg-emoji { font-size: 50px; margin-bottom: 10px; }
+.uc-reg-success button {
+  background: #0a2a6b;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 15px;
+}

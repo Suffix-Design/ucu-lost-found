@@ -1,0 +1,42 @@
+.uc-found-wrap {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: 24px 16px;
+}
+.uc-found-card {
+  background: white;
+  width: 100%;
+  max-width: 560px;
+  padding: 24px;
+  border-radius: 14px;
+  box-shadow: 0 2px 14px rgba(0,0,0,0.08);
+  height: fit-content;
+}
+.uc-found-card h2 { margin: 8px 0 4px; color: #0a2a6b; }
+.uc-found-card p { color: #777; font-size: 14px; margin: 0 0 16px; }
+.uc-found-card form { display: flex; flex-direction: column; gap: 12px; }
+.uc-field { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+.uc-field label { font-size: 13px; font-weight: 600; color: #333; text-align: left; }
+.uc-field input,
+.uc-field select,
+.uc-field textarea {
+  padding: 11px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+.uc-row { display: flex; gap: 12px; }
+.uc-row .uc-field { flex: 1; }
+.uc-btn-primary { background: #27ae60; color: white; border: none; padding: 12px; border-radius: 8px; font-weight: 700; cursor: pointer; margin-top: 6px; }
+.uc-btn-ghost { background: white; border: 1px solid #ddd; padding: 12px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+.uc-full { width: 100%; }
+.uc-back { background: none; border: none; cursor: pointer; color: #0a2a6b; font-weight: 600; padding: 0; text-align: left; }
+.uc-found-btns { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+.uc-success { text-align: center; }
+.uc-success-emoji { font-size: 56px; }
+.uc-success-sub { font-size: 14px; }
+@media (max-width: 600px) { .uc-row { flex-direction: column; } }

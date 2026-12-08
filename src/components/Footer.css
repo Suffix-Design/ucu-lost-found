@@ -1,0 +1,17 @@
+.uc-footer {
+  background: #0a2a6b;
+  color: white;
+  text-align: center;
+  padding: 20px 16px;
+  margin-top: auto;
+}
+
+.uc-footer p {
+  margin: 4px 0;
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.uc-footer strong {
+  font-size: 14px;
+}

@@ -1,0 +1,32 @@
+.sidebar {
+  background: white;
+  width: 220px;
+  padding: 20px 15px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: fit-content;
+}
+
+.sidebar h3 {
+  color: #0a2a6b;
+  margin-bottom: 10px;
+}
+
+.side-link {
+  padding: 11px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.side-link:hover {
+  background: #f2f2f2;
+}
+
+.side-link.active {
+  background: #0a2a6b;
+  color: white;
+  font-weight: bold;
+}

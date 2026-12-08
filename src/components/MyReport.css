@@ -1,0 +1,34 @@
+.uc-my-wrap { flex: 1; display: flex; justify-content: center; padding: 24px 16px; }
+.uc-my-card { background: white; width: 100%; max-width: 700px; padding: 24px; border-radius: 14px; box-shadow: 0 2px 14px rgba(0,0,0,0.08); height: fit-content; }
+.uc-my-card h2 { margin: 8px 0 4px; color: #0a2a6b; }
+.uc-my-card p { color: #777; font-size: 14px; margin: 0 0 16px; }
+.uc-back { background: none; border: none; cursor: pointer; color: #0a2a6b; font-weight: 600; padding: 0; }
+.uc-my-stats { display: flex; gap: 10px; margin-bottom: 14px; }
+.uc-stat { flex: 1; background: #f8f9ff; border-radius: 10px; padding: 12px; text-align: center; }
+.uc-stat h3 { margin: 0; font-size: 22px; }
+.uc-stat span { font-size: 12px; color: #777; font-weight: 600; }
+.uc-stat.red { background: #fdecea; }
+.uc-stat.green { background: #eafaf1; }
+.uc-stat.blue { background: #eef4ff; }
+.uc-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.uc-filter { padding: 8px 16px; border: 1px solid #ddd; background: white; border-radius: 20px; cursor: pointer; font-weight: 600; }
+.uc-filter.active { background: #0a2a6b; color: white; border-color: #0a2a6b; }
+.uc-filter.active-lost { background: #e74c3c; color: white; border-color: #e74c3c; }
+.uc-filter.active-found { background: #27ae60; color: white; border-color: #27ae60; }
+.uc-my-list { display: flex; flex-direction: column; gap: 12px; }
+.uc-my-item { border: 1px solid #eee; border-radius: 10px; padding: 14px; }
+.uc-my-top { display: flex; justify-content: space-between; align-items: center; }
+.uc-my-item h3 { margin: 8px 0 4px; color: #222; }
+.uc-my-item p { margin: 2px 0; }
+.uc-my-desc { color: #888 !important; font-size: 13px !important; }
+.uc-badge-lost { background: #fdecea; color: #e74c3c; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+.uc-badge-found { background: #eafaf1; color: #27ae60; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+.uc-status-active { background: #fff3cd; color: #856404; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+.uc-status-claimed { background: #eafaf1; color: #27ae60; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+.uc-my-actions { display: flex; gap: 8px; margin-top: 10px; }
+.uc-btn-claim { background: #0a2a6b; color: white; border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+.uc-btn-delete { background: white; color: #e74c3c; border: 1px solid #e74c3c; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+.uc-empty { text-align: center; padding: 20px; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.uc-btn-lost { background: #e74c3c; color: white; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+.uc-btn-found { background: #27ae60; color: white; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+@media (max-width: 600px) { .uc-my-stats { flex-wrap: wrap; } .uc-stat { min-width: 40%; } .uc-my-actions { flex-direction: column; } }

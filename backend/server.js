@@ -8,19 +8,17 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-const db = mysql.createConnection({
+const db = mysql.createPool({
   host: process.env.DB_HOST || 'localhost',
-  user: process.env.DB_USER || 'ucu',
-  password: process.env.DB_PASSWORD || 'ucu12345',
-  database: process.env.DB_NAME || 'ucu_lost_found',
-});
-
-db.connect((err) => {
-  if (err) {
-    console.error('MySQL Connection Failed:', err.message);
-    return;
-  }
-  console.log('MySQL Connected!');
+  port: process.env.DB_PORT || 3306,
+  user: process.env.DB_USER || 'root',
+  password: process.env.DB_PASSWORD || '',
+  database: process.env.DB_NAME || 'railway',
+  waitForConnections: true,
+  connectionLimit: 10,
+  queueLimit: 0,
+  enableKeepAlive: true,
+  keepAliveInitialDelay: 0
 });
 
 // Health check

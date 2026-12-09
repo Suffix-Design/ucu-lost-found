@@ -1,153 +1,175 @@
+// server.js - UCU Lost & Found Backend - FIXED for MySQL sha256_password / SSL
 const express = require('express');
 const cors = require('cors');
-const mysql = require('mysql2');
+const mysql = require('mysql2/promise');
 const bcrypt = require('bcryptjs');
+const jwt = require('jsonwebtoken');
 
 const app = express();
+const PORT = process.env.PORT || 5000;
+const JWT_SECRET = process.env.JWT_SECRET || 'ucu-secret-change-this';
+
+// CORS - allow Vercel frontend
 app.use(cors({
-  origin: true,
-  credentials: true,
-  methods: ['GET','POST','PUT','DELETE','OPTIONS'],
-  allowedHeaders: ['Content-Type','Authorization']
+  origin: [
+    'https://ucu-lost-found.vercel.app',
+    'http://localhost:3000',
+    'http://localhost:5173'
+  ],
+  credentials: true
 }));
-app.options('*', cors());
 app.use(express.json());
-const db = mysql.createPool({
-    host: process.env.DB_HOST || 'localhost',
-    port: process.env.DB_PORT || 3306,
-    user: process.env.DB_USER || 'root',
-    password: process.env.DB_PASSWORD || '',
-    database: process.env.DB_NAME || 'railway',
-    waitForConnections: true,
-    connectionLimit: 10,
-    queueLimit: 0,
-    enableKeepAlive: true,
-    keepAliveInitialDelay: 0
+
+// ===== DATABASE - THIS IS THE FIX =====
+const pool = mysql.createPool({
+  host: process.env.DB_HOST,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME,
+  port: process.env.DB_PORT || 3306,
+  waitForConnections: true,
+  connectionLimit: 10,
+  queueLimit: 0,
+  // FIX for: "Server requested authentication using sha256_password"
+  ssl: { rejectUnauthorized: false },
+  allowPublicKeyRetrieval: true
 });
 
-// Health check
+// Create tables if they don't exist
+async function initDB() {
+  try {
+    await pool.query(`
+      CREATE TABLE IF NOT EXISTS users (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        name VARCHAR(255) NOT NULL,
+        email VARCHAR(255) NOT NULL UNIQUE,
+        password VARCHAR(255) NOT NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      )
+    `);
+    await pool.query(`
+      CREATE TABLE IF NOT EXISTS items (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        title VARCHAR(255) NOT NULL,
+        description TEXT,
+        category VARCHAR(100),
+        location VARCHAR(255),
+        date_lost DATE,
+        status VARCHAR(50) DEFAULT 'lost',
+        image VARCHAR(500),
+        user_id INT,
+        contact VARCHAR(255),
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      )
+    `);
+    console.log('✅ Database tables ready');
+  } catch (err) {
+    console.error('❌ DB init error:', err.message);
+  }
+}
+
+// Test route
 app.get('/', (req, res) => {
-  res.send('UCU Lost and Found API is running!');
+  res.json({ message: 'UCU Lost & Found API is running!' });
 });
 
-// ================= AUTH =================
+// ===== AUTH: REGISTER =====
+app.post('/api/auth/register', async (req, res) => {
+  try {
+    const { name, email, password } = req.body;
+    if (!name || !email || !password) {
+      return res.status(400).json({ message: 'Name, email and password required' });
+    }
 
-// Register
-app.post('/api/auth/register', (req, res) => {
-  const { name, email, password } = req.body;
-  if (!name || !email || !password) {
-    return res.status(400).json({ error: 'Name, email and password are required' });
+    const [existing] = await pool.query('SELECT id FROM users WHERE email = ?', [email]);
+    if (existing.length > 0) {
+      return res.status(400).json({ message: 'User already exists' });
+    }
+
+    const hashed = await bcrypt.hash(password, 10);
+    const [result] = await pool.query(
+      'INSERT INTO users (name, email, password) VALUES (?, ?, ?)',
+      [name, email, hashed]
+    );
+
+    const token = jwt.sign({ id: result.insertId, email }, JWT_SECRET, { expiresIn: '7d' });
+    res.status(201).json({
+      message: 'Registered successfully',
+      token,
+      user: { id: result.insertId, name, email }
+    });
+  } catch (err) {
+    console.error('Register error:', err);
+    res.status(500).json({ message: 'Server error', error: err.message });
   }
-  const hashed = bcrypt.hashSync(password, 10);
-  const sql = 'INSERT INTO users (name, email, password) VALUES (?, ?, ?)';
-  db.query(sql, [name, email, hashed], (err, result) => {
-    if (err) return res.status(500).json({ error: err.message });
-    res.json({ message: 'Registered successfully', id: result.insertId, name, email });
-  });
 });
 
-// Login
-app.post('/api/auth/login', (req, res) => {
-  const { email, password } = req.body;
-  if (!email || !password) {
-    return res.status(400).json({ error: 'Email and password are required' });
-  }
-  db.query('SELECT * FROM users WHERE email = ?', [email], (err, results) => {
-    if (err) return res.status(500).json({ error: err.message });
-    if (results.length === 0) return res.status(401).json({ error: 'User not found' });
+// ===== AUTH: LOGIN =====
+app.post('/api/auth/login', async (req, res) => {
+  try {
+    const { email, password } = req.body;
+    if (!email || !password) {
+      return res.status(400).json({ message: 'Email and password required' });
+    }
 
-    const user = results[0];
-    const ok = bcrypt.compareSync(password, user.password);
-    if (!ok) return res.status(401).json({ error: 'Wrong password' });
+    const [rows] = await pool.query('SELECT * FROM users WHERE email = ?', [email]);
+    if (rows.length === 0) {
+      return res.status(400).json({ message: 'Invalid email or password' });
+    }
 
+    const user = rows[0];
+    const isMatch = await bcrypt.compare(password, user.password);
+    if (!isMatch) {
+      return res.status(400).json({ message: 'Invalid email or password' });
+    }
+
+    const token = jwt.sign({ id: user.id, email: user.email }, JWT_SECRET, { expiresIn: '7d' });
     res.json({
       message: 'Login successful',
-      user: { id: user.id, name: user.name, email: user.email, role: user.role, token: 'user-' + user.id }
+      token,
+      user: { id: user.id, name: user.name, email: user.email }
     });
-  });
-});
-
-// ================= ITEMS =================
-
-// Get all items
-app.get('/api/items', (req, res) => {
-  db.query('SELECT * FROM items ORDER BY id DESC', (err, results) => {
-    if (err) return res.status(500).json({ error: err.message });
-    res.json(results);
-  });
-});
-
-// Add Lost / Found item
-app.post('/api/items', (req, res) => {
-  const { title, description, category, location, status, user_id, image, date_reported } = req.body;
-
-  if (!title) return res.status(400).json({ error: 'Title is required' });
-
-  let finalDescription = description || '';
-  if (req.body.contact) {
-    finalDescription += `\nContact: ${req.body.contact}`;
+  } catch (err) {
+    console.error('Login error:', err);
+    res.status(500).json({ message: 'Server error', error: err.message });
   }
-
-  const sql = 'INSERT INTO items (title, description, category, location, status, user_id, image, date_reported) VALUES (?, ?, ?, ?, ?, ?, ?, ?)';
-  db.query(sql, [
-    title,
-    finalDescription,
-    category || null,
-    location || null,
-    status || 'lost',
-    user_id || null,
-    image || null,
-    date_reported || new Date().toISOString().slice(0, 10)
-  ], (err, result) => {
-    if (err) return res.status(500).json({ error: err.message });
-    res.json({ message: 'Item added successfully', id: result.insertId });
-  });
 });
 
-// Get single item
-app.get('/api/items/:id', (req, res) => {
-  db.query('SELECT * FROM items WHERE id = ?', [req.params.id], (err, results) => {
-    if (err) return res.status(500).json({ error: err.message });
-    if (results.length === 0) return res.status(404).json({ error: 'Item not found' });
-    res.json(results[0]);
-  });
-});
-
-// Delete item
-app.delete('/api/items/:id', (req, res) => {
-  db.query('DELETE FROM items WHERE id = ?', [req.params.id], (err, result) => {
-    if (err) return res.status(500).json({ error: err.message });
-    res.json({ message: 'Item deleted' });
-  });
-});
-
-// Update item status (claimed / found)
-app.put('/api/items/:id', (req, res) => {
-  const { status } = req.body;
-  db.query('UPDATE items SET status = ? WHERE id = ?', [status, req.params.id], (err) => {
-    if (err) return res.status(500).json({ error: err.message });
-    res.json({ message: 'Item updated' });
-  });
-});
-
-const PORT = process.env.PORT || 5000;
-
-// ===== ADMIN - MANAGE REPORTS =====
-app.get('/api/admin/reports', (req, res) => {
-  db.query(`SELECT * FROM items ORDER BY id DESC`, (err, rows) => {
-    if (err) { console.log(err); return res.status(500).json({ error: 'Failed to load reports' }); }
+// ===== ITEMS: GET ALL =====
+app.get('/api/items', async (req, res) => {
+  try {
+    const [rows] = await pool.query('SELECT * FROM items ORDER BY created_at DESC');
     res.json(rows);
-  });
+  } catch (err) {
+    res.status(500).json({ message: 'Server error', error: err.message });
+  }
 });
 
-app.put('/api/admin/reports/:id', (req, res) => {
-  const { status } = req.body;
-  db.query(`UPDATE items SET status=? WHERE id=?`, [status, req.params.id], (err) => {
-    if (err) { console.log(err); return res.status(500).json({ error: 'Failed to update report' }); }
-    res.json({ message: 'Report updated' });
-  });
+// ===== ITEMS: CREATE =====
+app.post('/api/items', async (req, res) => {
+  try {
+    const { title, description, category, location, date_lost, status, image, contact } = req.body;
+    const [result] = await pool.query(
+      'INSERT INTO items (title, description, category, location, date_lost, status, image, contact) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+      [title, description, category, location, date_lost, status || 'lost', image, contact]
+    );
+    res.status(201).json({ id: result.insertId, message: 'Item created' });
+  } catch (err) {
+    res.status(500).json({ message: 'Server error', error: err.message });
+  }
 });
 
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
+// ===== ITEMS: DELETE =====
+app.delete('/api/items/:id', async (req, res) => {
+  try {
+    await pool.query('DELETE FROM items WHERE id = ?', [req.params.id]);
+    res.json({ message: 'Deleted' });
+  } catch (err) {
+    res.status(500).json({ message: 'Server error', error: err.message });
+  }
+});
+
+app.listen(PORT, async () => {
+  console.log(`✅ Server running on port ${PORT}`);
+  await initDB();
 });

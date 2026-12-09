@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+const API = (import.meta.env.VITE_API_URL || 'https://ucu-lost-found-backend-n8jj.onrender.com').replace(/\/+$/, '').replace(/\/api$/, '')
 
 export default function Login({ onBack, onGoRegister, onLoginSuccess }) {
   const [email, setEmail] = useState('')
@@ -20,12 +20,12 @@ export default function Login({ onBack, onGoRegister, onLoginSuccess }) {
         setMsg(data.message || 'User not found. Please create account first.')
         return
       }
-      localStorage.setItem('token', data.user.token || '')
+      localStorage.setItem('token', data.token || data.user.token || '')
       localStorage.setItem('user', JSON.stringify(data.user))
       setMsg('Login successful!')
       if (onLoginSuccess) onLoginSuccess(data.user)
     } catch (e) {
-      setMsg('Cannot connect to backend. Is backend running on 5000?')
+      setMsg('Cannot connect to backend. Please try again in a few seconds.')
     }
   }
 

@@ -1,7 +1,7 @@
 // Single source of truth for backend URL
-// Local: http://localhost:5000
+// Local: https://ucu-lost-found-backend-n8jj.onrender.com
 // Deployed: set VITE_API_URL in Vercel to your Render URL
-export const API = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+export const API = import.meta.env.VITE_API_URL || 'https://ucu-lost-found-backend-n8jj.onrender.com'
 
 export function authHeaders() {
   const token = localStorage.getItem('token')

@@ -15,9 +15,9 @@ export default function Register() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name: name.trim(), email: cleanEmail, password })
       })
-      const data = await res.json()
-      if (!data.user) {
-        setMsg(data.message || 'Registration failed')
+            const data = await res.json()
+      if (!data.id && !data.message?.includes('success')) {
+        setMsg(data.error || 'Registration failed')
         return
       }
       setMsg('Account created! Going to login...')

@@ -127,8 +127,7 @@ app.put('/api/items/:id', (req, res) => {
   });
 });
 
-const { registerClaimRoutes } = require('./admin-claims');
-registerClaimRoutes(app, db);
+
 
 const PORT = process.env.PORT || 5000;
 

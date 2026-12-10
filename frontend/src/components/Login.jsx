@@ -15,17 +15,25 @@ export default function Login({ onBack, onGoRegister, onLoginSuccess }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email: email.trim().toLowerCase(), password })
       })
-      const data = await res.json()
-      if (!data.user) {
-        setMsg(data.message || 'User not found. Please create account first.')
+      const text = await res.text()
+      let data = {}
+      try { data = JSON.parse(text) } catch { data = { raw: text } }
+
+      if (!res.ok) {
+        setMsg(`Error ${res.status}: ${data.message || data.error || text.slice(0,200)}`)
         return
       }
-      localStorage.setItem('token', data.token || data.user.token || '')
-      localStorage.setItem('user', JSON.stringify(data.user))
+      const user = data.user || data
+      if (!user || !user.email) {
+        setMsg(`Login returned but no user. Response: ${text.slice(0,200)}`)
+        return
+      }
+      localStorage.setItem('token', data.token || user.token || '')
+      localStorage.setItem('user', JSON.stringify(user))
       setMsg('Login successful!')
-      if (onLoginSuccess) onLoginSuccess(data.user)
+      if (onLoginSuccess) onLoginSuccess(user)
     } catch (e) {
-      setMsg('Cannot connect to backend. Please try again in a few seconds.')
+      setMsg(`Real fetch error: ${e.message}`)
     }
   }
 

@@ -1,5 +1,7 @@
 import { useState } from 'react'
 
+const API = 'https://ucu-lost-found-backend-n8jj.onrender.com'
+
 export default function Register() {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
@@ -10,20 +12,31 @@ export default function Register() {
     setMsg('Creating account...')
     const cleanEmail = email.trim().toLowerCase()
     try {
-      const res = await fetch('https://ucu-lost-found-backend-n8jj.onrender.com/api/auth/register', {
+      const res = await fetch(`${API}/api/auth/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name: name.trim(), email: cleanEmail, password })
       })
-            const data = await res.json()
-      if (!data.id && !data.message?.includes('success')) {
-        setMsg(data.error || 'Registration failed')
+      const text = await res.text()
+      let data = {}
+      try { data = JSON.parse(text) } catch { data = { raw: text } }
+
+      if (!res.ok) {
+        setMsg(`Error ${res.status}: ${data.message || data.error || text.slice(0,200)}`)
         return
       }
+
+      // Accept any success shape: {id}, {user}, {token}, {message: success}
+      const ok = data.id || data.user || data.token || (data.message && data.message.toLowerCase().includes('success'))
+      if (!ok) {
+        setMsg(`Unexpected response: ${text.slice(0,200)}`)
+        return
+      }
+
       setMsg('Account created! Going to login...')
-      window.location.href = '/login'
+      setTimeout(() => { window.location.href = '/login' }, 800)
     } catch (e) {
-      setMsg('Cannot connect to backend. Is backend running on 5000?')
+      setMsg(`Real fetch error: ${e.message}`)
     }
   }
 

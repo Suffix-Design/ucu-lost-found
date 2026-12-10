@@ -4,7 +4,13 @@ const mysql = require('mysql2');
 const bcrypt = require('bcryptjs');
 
 const app = express();
-app.use(cors());
+app.use(cors({
+  origin: true,
+  credentials: true,
+  methods: ['GET','POST','PUT','DELETE','OPTIONS'],
+  allowedHeaders: ['Content-Type','Authorization']
+}));
+app.options('*', cors());
 app.use(express.json());
 const db = mysql.createPool({
     host: process.env.DB_HOST || 'localhost',
@@ -123,8 +129,6 @@ app.put('/api/items/:id', (req, res) => {
     res.json({ message: 'Item updated' });
   });
 });
-
-
 
 const PORT = process.env.PORT || 5000;
 

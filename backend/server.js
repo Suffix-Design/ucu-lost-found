@@ -21,11 +21,6 @@ const db = mysql.createPool({
     enableKeepAlive: true,
     keepAliveInitialDelay: 0
 });
-});
-  queueLimit: 0,
-  enableKeepAlive: true,
-  keepAliveInitialDelay: 0
-});
 
 // Health check
 app.get('/', (req, res) => {

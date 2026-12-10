@@ -1,4 +1,4 @@
-const raw = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+const raw = 'https://ucu-lost-found-backend-n8jj.onrender.com'
 export const API = raw.replace(/\/+$/, '').replace(/\/api$/, '')
 
 function authHeaders() {

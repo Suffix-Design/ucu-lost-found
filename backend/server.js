@@ -62,6 +62,13 @@ async function initDB() {
       adminReason TEXT,
       createdAt DATETIME DEFAULT CURRENT_TIMESTAMP
     )`);
+    // FIX: Convert old INT id columns to VARCHAR(50) - old tables were INT and rejected Date.now() ids
+    try { await pool.query(`ALTER TABLE users MODIFY id VARCHAR(50)`); } catch (e) {}
+    try { await pool.query(`ALTER TABLE items MODIFY id VARCHAR(50)`); } catch (e) {}
+    try { await pool.query(`ALTER TABLE claims MODIFY id VARCHAR(50)`); } catch (e) {}
+    try { await pool.query(`ALTER TABLE items MODIFY ownerId VARCHAR(50)`); } catch (e) {}
+    try { await pool.query(`ALTER TABLE claims MODIFY claimantId VARCHAR(50)`); } catch (e) {}
+    try { await pool.query(`ALTER TABLE claims MODIFY itemId VARCHAR(50)`); } catch (e) {}
     console.log('Database tables ready');
   } catch (e) {
     console.error('DB init error:', e.message);
@@ -236,7 +243,7 @@ app.put('/api/claims/:id/return', auth, adminOnly, async (req, res) => {
   res.json(updated[0]);
 });
 
-// --- ADMIN (fixed: was using db.query on a plain object + no auth) ---
+// --- ADMIN ---
 app.get('/api/admin/reports', auth, adminOnly, async (req, res) => {
   const [rows] = await pool.query('SELECT * FROM items ORDER BY createdAt DESC');
   res.json(rows);
